@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { MapPin } from 'lucide-react';
 
 const GridNode = ({ x, y, status, delay, isSelected, onClick }) => (
     <motion.div

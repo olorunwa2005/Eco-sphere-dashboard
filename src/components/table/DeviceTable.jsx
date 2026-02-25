@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { MoreVertical, Search, Filter } from 'lucide-react';
 
@@ -51,10 +50,10 @@ const DeviceTable = ({ data }) => {
                                 </td>
                                 <td className="py-4">
                                     <span className={`px-2 py-1 rounded-lg text-[10px] font-bold uppercase ${item.status === 'Online'
-                                            ? 'bg-eco-500/10 text-eco-500'
-                                            : item.status === 'Charging'
-                                                ? 'bg-electric-500/10 text-electric-500'
-                                                : 'bg-red-500/10 text-red-500'
+                                        ? 'bg-eco-500/10 text-eco-500'
+                                        : item.status === 'Charging'
+                                            ? 'bg-electric-500/10 text-electric-500'
+                                            : 'bg-red-500/10 text-red-500'
                                         }`}>
                                         {item.status}
                                     </span>

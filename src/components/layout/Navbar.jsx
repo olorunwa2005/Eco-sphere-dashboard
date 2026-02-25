@@ -1,5 +1,4 @@
-import React from 'react';
-import { Search, Bell, Moon, Sun, Menu, User } from 'lucide-react';
+import { Search, Bell, Moon, Sun, User } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useToast } from '../../context/ToastContext';
 import { motion } from 'framer-motion';

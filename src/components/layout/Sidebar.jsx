@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Link, NavLink } from 'react-router-dom';
 import {
@@ -43,7 +42,6 @@ const SidebarItem = ({ icon: Icon, label, path, isOpen }) => (
 );
 
 const Sidebar = ({ isOpen, setIsOpen }) => {
-    const { isDarkMode } = useTheme();
 
     const menuItems = [
         { icon: LayoutDashboard, label: 'Overview', path: '/' },

@@ -1,4 +1,3 @@
-import React from 'react';
 import {
     AreaChart,
     Area,
@@ -7,8 +6,6 @@ import {
     CartesianGrid,
     Tooltip,
     ResponsiveContainer,
-    LineChart,
-    Line,
     Legend
 } from 'recharts';
 import { motion } from 'framer-motion';
@@ -30,8 +27,8 @@ const MainChart = ({ data, isDarkMode }) => {
                         <button
                             key={range}
                             className={`px-3 py-1 text-xs rounded-lg font-medium transition-all ${range === '24h'
-                                    ? 'bg-eco-500 text-white shadow-lg shadow-eco-500/30'
-                                    : 'bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700'
+                                ? 'bg-eco-500 text-white shadow-lg shadow-eco-500/30'
+                                : 'bg-slate-100 dark:bg-slate-800 text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-700'
                                 }`}
                         >
                             {range}

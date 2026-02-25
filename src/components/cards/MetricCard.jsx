@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Zap, Activity, Leaf, Battery, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 

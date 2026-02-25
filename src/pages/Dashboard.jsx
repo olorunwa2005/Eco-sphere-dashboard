@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { Sun, Wind, Droplets, Battery } from 'lucide-react';
 import MetricCard from '../components/cards/MetricCard';
