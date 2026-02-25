@@ -1,10 +1,19 @@
 import React from 'react';
 import { Search, Bell, Moon, Sun, Menu, User } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
+import { useToast } from '../../context/ToastContext';
 import { motion } from 'framer-motion';
 
 const Navbar = ({ isSidebarOpen }) => {
     const { isDarkMode, toggleTheme } = useTheme();
+    const { addToast } = useToast();
+
+    const handleExport = () => {
+        addToast('Generating energy report...', 'info');
+        setTimeout(() => {
+            addToast('Report saved to downloads folder', 'success');
+        }, 2000);
+    };
 
     return (
         <header className="h-16 flex items-center justify-between px-6 border-b border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md z-40">
@@ -22,6 +31,14 @@ const Navbar = ({ isSidebarOpen }) => {
 
             {/* Right Actions */}
             <div className="flex items-center gap-3">
+                {/* Export Button */}
+                <motion.button
+                    whileHover={{ scale: 1.05 }}
+                    onClick={handleExport}
+                    className="hidden sm:flex items-center gap-2 px-3 py-2 rounded-xl bg-eco-500/10 text-eco-500 text-xs font-bold hover:bg-eco-500 hover:text-white transition-all"
+                >
+                    Export Data
+                </motion.button>
                 {/* Theme Toggle */}
                 <motion.button
                     whileHover={{ scale: 1.05 }}

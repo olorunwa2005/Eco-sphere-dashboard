@@ -14,7 +14,7 @@ import { useEnergyData } from '../hooks/useEnergyData';
 
 const Dashboard = () => {
     const { isDarkMode } = useTheme();
-    const { data: chartData, loading } = useEnergyData();
+    const { data: chartData, loading, liveMetrics } = useEnergyData();
 
     if (loading) {
         return <DashboardSkeleton />;
@@ -31,7 +31,7 @@ const Dashboard = () => {
                     System Overview
                 </h1>
                 <p className="text-slate-500 dark:text-slate-400 mt-1">
-                    Welcome back, Admin. <span className="text-eco-500 font-semibold">Energy systems are operating at 94% efficiency.</span>
+                    Welcome back, Admin. <span className="text-eco-500 font-semibold italic">Energy systems are operating at {liveMetrics.efficiency}% efficiency.</span>
                 </p>
             </motion.div>
 

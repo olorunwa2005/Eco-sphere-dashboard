@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
+import { Link, NavLink } from 'react-router-dom';
 import {
     LayoutDashboard,
     Leaf,
@@ -16,15 +17,19 @@ import {
 } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 
-const SidebarItem = ({ icon: Icon, label, active, isOpen }) => (
-    <motion.button
-        whileHover={{ x: 4 }}
-        className={`w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300 ${active
+const SidebarItem = ({ icon: Icon, label, path, isOpen }) => (
+    <NavLink
+        to={path}
+        aria-label={label}
+        className={({ isActive }) => `
+      w-full flex items-center gap-3 px-4 py-3 rounded-xl transition-all duration-300
+      ${isActive
                 ? 'bg-eco-500 text-white shadow-lg shadow-eco-500/30'
                 : 'text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'
-            }`}
+            }
+    `}
     >
-        <Icon size={20} className={active ? 'text-white' : 'text-eco-500'} />
+        <Icon size={20} className="flex-shrink-0" />
         {isOpen && (
             <motion.span
                 initial={{ opacity: 0, x: -10 }}
@@ -34,22 +39,22 @@ const SidebarItem = ({ icon: Icon, label, active, isOpen }) => (
                 {label}
             </motion.span>
         )}
-    </motion.button>
+    </NavLink>
 );
 
 const Sidebar = ({ isOpen, setIsOpen }) => {
     const { isDarkMode } = useTheme();
 
     const menuItems = [
-        { icon: LayoutDashboard, label: 'Overview', active: true },
-        { icon: Zap, label: 'Smart Grid' },
-        { icon: Sun, label: 'Solar Farm' },
-        { icon: Wind, label: 'Wind Farms' },
-        { icon: Battery, label: 'Battery Storage' },
-        { icon: Map, label: 'Grid Map' },
-        { icon: Activity, label: 'Node Monitoring' },
-        { icon: Bell, label: 'Alerts' },
-        { icon: Settings, label: 'Settings' },
+        { icon: LayoutDashboard, label: 'Overview', path: '/' },
+        { icon: Zap, label: 'Smart Grid', path: '/smart-grid' },
+        { icon: Sun, label: 'Solar Farm', path: '/solar' },
+        { icon: Wind, label: 'Wind Farms', path: '/wind' },
+        { icon: Battery, label: 'Battery Storage', path: '/battery' },
+        { icon: Map, label: 'Grid Map', path: '/grid' },
+        { icon: Activity, label: 'Node Monitoring', path: '/nodes' },
+        { icon: Bell, label: 'Alerts', path: '/alerts' },
+        { icon: Settings, label: 'Settings', path: '/settings' },
     ];
 
     return (
@@ -59,7 +64,7 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
             className="glass h-screen flex flex-col z-50 relative transition-all duration-300"
         >
             {/* Logo */}
-            <div className="p-6 flex items-center gap-3">
+            <Link to="/" className="p-6 flex items-center gap-3">
                 <div className="bg-eco-500 p-2 rounded-xl text-white shadow-lg">
                     <Leaf size={24} />
                 </div>
@@ -72,7 +77,7 @@ const Sidebar = ({ isOpen, setIsOpen }) => {
                         EcoSphere
                     </motion.span>
                 )}
-            </div>
+            </Link>
 
             {/* Toggle Button */}
             <button
