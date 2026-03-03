@@ -15,7 +15,7 @@ const MainChart = ({ data, isDarkMode }) => {
         <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="glass p-6 rounded-3xl h-[400px] w-full"
+            className="glass p-6 rounded-3xl w-full h-[250px] sm:h-[300px] md:h-[400px]"
         >
             <div className="flex justify-between items-center mb-6">
                 <div>

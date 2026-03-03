@@ -26,7 +26,7 @@ const Dashboard = () => {
                 initial={{ opacity: 0, x: -20 }}
                 animate={{ opacity: 1, x: 0 }}
             >
-                <h1 className="text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
                     System Overview
                 </h1>
                 <p className="text-slate-500 dark:text-slate-400 mt-1">
@@ -35,14 +35,14 @@ const Dashboard = () => {
             </motion.div>
 
             {/* Metric Cards Grid */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
                 {metrics.map((metric, idx) => (
                     <MetricCard key={idx} {...metric} index={idx} />
                 ))}
             </div>
 
             {/* Main Analytics Section */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
                 <div className="lg:col-span-2">
                     <MainChart data={chartData} isDarkMode={isDarkMode} />
                 </div>
@@ -52,12 +52,12 @@ const Dashboard = () => {
             </div>
 
             {/* Grid Map & Infrastructure Breakdown */}
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-6">
                 <div>
                     <motion.div
                         initial={{ opacity: 0, scale: 0.95 }}
                         animate={{ opacity: 1, scale: 1 }}
-                        className="glass p-6 rounded-3xl h-full flex flex-col items-center justify-between"
+                        className="glass p-6 rounded-3xl h-full min-h-[220px] flex flex-col items-center justify-between"
                     >
                         <div className="w-full text-left mb-6">
                             <h3 className="text-lg font-bold dark:text-white">Energy Sources</h3>

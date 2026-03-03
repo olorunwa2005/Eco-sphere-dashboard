@@ -12,7 +12,7 @@ const AlertPanel = () => {
         <motion.div
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
-            className="glass p-6 rounded-3xl h-full"
+            className="glass p-6 rounded-3xl h-full min-h-[240px]"
         >
             <div className="flex justify-between items-center mb-6">
                 <h3 className="text-lg font-bold dark:text-white flex items-center gap-2">

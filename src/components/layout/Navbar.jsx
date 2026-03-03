@@ -1,9 +1,9 @@
-import { Search, Bell, Moon, Sun, User } from 'lucide-react';
+import { Search, Bell, Moon, Sun, User, Menu } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
 import { useToast } from '../../context/ToastContext';
 import { motion } from 'framer-motion';
 
-const Navbar = ({ isSidebarOpen }) => {
+const Navbar = ({ isSidebarOpen, toggleMobileSidebar }) => {
     const { isDarkMode, toggleTheme } = useTheme();
     const { addToast } = useToast();
 
@@ -16,6 +16,14 @@ const Navbar = ({ isSidebarOpen }) => {
 
     return (
         <header className="h-16 flex items-center justify-between px-6 border-b border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-900/50 backdrop-blur-md z-40">
+            {/* Mobile toggle button */}
+            <button
+                onClick={toggleMobileSidebar}
+                className="p-2 mr-2 text-slate-500 dark:text-slate-400 md:hidden"
+            >
+                <Menu size={20} />
+            </button>
+
             {/* Search Bar */}
             <div className="flex-1 max-w-md hidden md:block">
                 <div className="relative group">

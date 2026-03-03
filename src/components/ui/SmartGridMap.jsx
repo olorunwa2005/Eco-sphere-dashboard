@@ -47,7 +47,7 @@ const SmartGridMap = () => {
         <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             animate={{ opacity: 1, scale: 1 }}
-            className="glass p-6 rounded-3xl h-full w-full relative overflow-hidden flex flex-col"
+            className="glass p-6 rounded-3xl h-full w-full min-h-[240px] relative overflow-hidden flex flex-col"
         >
             <div className="flex justify-between items-start mb-4">
                 <div>
